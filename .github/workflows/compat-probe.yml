@@ -1,0 +1,84 @@
+# SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW)
+# SPDX-License-Identifier: Apache-2.0
+
+# 暫時性：在 SHA-256 倉庫實測常用 Action 的相容性，結果收集後刪除本分支。
+name: Action compat probe
+on:
+  push:
+    branches: [ci-compat-probe]
+
+permissions:
+  contents: read
+
+env:
+  MANUAL_CHECKOUT: |
+    git init --object-format=sha256 .
+    git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+    git fetch --depth 1 origin "${GITHUB_SHA}"
+    git checkout --detach FETCH_HEAD
+
+jobs:
+  checkout-v4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+  checkout-v5:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+  checkout-v4-object-format-input:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+  stylua-action:
+    runs-on: ubuntu-latest
+    steps:
+      - run: eval "$MANUAL_CHECKOUT"
+      - uses: JohnnyMorganz/stylua-action@v4
+        with:
+          token: ${{ github.token }}
+          version: latest
+          args: --version
+  selene-action:
+    runs-on: ubuntu-latest
+    steps:
+      - run: eval "$MANUAL_CHECKOUT"
+      - uses: NTBBloodbath/selene-action@v1.0.0
+        with:
+          token: ${{ github.token }}
+          args: --version
+  gh-actions-lua-luarocks-busted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: eval "$MANUAL_CHECKOUT"
+      - uses: leafo/gh-actions-lua@v10
+        with:
+          luaVersion: "5.1.5"
+      - uses: leafo/gh-actions-luarocks@v4
+      - run: lua -v && luarocks install busted && busted --version
+  cache-and-artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - run: eval "$MANUAL_CHECKOUT"
+      - uses: actions/cache@v4
+        with:
+          path: .probe-cache
+          key: probe-${{ github.sha }}
+      - run: mkdir -p .probe-cache out && echo ok > out/probe.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: out/probe.txt
+  setup-node-python:
+    runs-on: ubuntu-latest
+    steps:
+      - run: eval "$MANUAL_CHECKOUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: node -v && python3 -V
