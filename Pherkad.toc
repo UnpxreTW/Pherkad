@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW)
+# SPDX-License-Identifier: Apache-2.0
+
+## Interface: 120107, 16001
+## Title: Pherkad
+## Notes: Armillary 插件組的執行期庫
+## Version: 0.0.1
+## X-License: Apache-2.0
+
+Core/Namespace.lua
+API.lua
