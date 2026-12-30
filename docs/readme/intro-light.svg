@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="330">
+<title>Pherkad</title>
+<style>.p{box-sizing:border-box;width:100%;height:330px;padding:30px 40px;border:1px solid #d1d9e0;border-radius:12px;background:#f6f8fa;color:#59636e;display:flex;flex-direction:column;justify-content:center;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+.zh{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.p b{display:block;font-size:38px;line-height:1.2;color:#1f2328}.p p{margin:8px 0 14px;font-size:21px;line-height:1.35;color:#1f2328}.p ul{margin:0;padding-left:20px}.p li{margin:6px 0}.p li::marker{color:#0b7a75}
+@media(max-width:560px){.p{padding:20px;font-size:15px}.p b{font-size:28px}.p p{font-size:18px;margin:6px 0 10px}.p li{margin:4px 0}}
+.o{position:relative;width:100%;height:330px;overflow:hidden}
+.f{display:flex;flex-wrap:wrap;align-content:flex-start;width:8.6em;font:20px monospace}
+.k{flex:none;height:330px;white-space:nowrap;visibility:hidden}.k input{all:unset;font:20px monospace;letter-spacing:1em}
+.m{flex:none;width:1px;height:330px}.m .p{position:absolute;left:0}.m .en{margin-top:-330px}</style>
+<switch>
+<foreignObject systemLanguage="zh" width="100%" height="330"><div xmlns="http://www.w3.org/1999/xhtml"><div class="p zh" lang="zh-Hant-TW"><b>Pherkad</b><p>Astrolabe 魔獸世界插件組的執行期庫。</p><ul><li>預計提供事件分派、延後排程、callback 登記與版本相容層。</li><li>支援正式版與永恆版，不使用第三方程式庫。</li><li>實驗性，目前只有插件的骨架。</li></ul></div></div></foreignObject>
+<foreignObject width="100%" height="330"><div xmlns="http://www.w3.org/1999/xhtml" class="o"><div class="f"><div class="k"><input type="submit"/><input type="reset"/></div><div class="m"><div class="p zh" lang="zh-Hant-TW"><b>Pherkad</b><p>Astrolabe 魔獸世界插件組的執行期庫。</p><ul><li>預計提供事件分派、延後排程、callback 登記與版本相容層。</li><li>支援正式版與永恆版，不使用第三方程式庫。</li><li>實驗性，目前只有插件的骨架。</li></ul></div>
+<div class="p en" lang="en"><b>Pherkad</b><p>Runtime library for the Astrolabe World of Warcraft addon suite.</p><ul><li>Planned: event dispatch, deferred scheduling, callback registries and a version-compat layer.</li><li>For Retail and Forever, with no third-party libs.</li><li>Experimental. Only the addon skeleton is in place so far.</li></ul></div></div></div></div></foreignObject>
+</switch>
+</svg>

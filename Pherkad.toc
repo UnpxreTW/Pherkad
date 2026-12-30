@@ -3,7 +3,8 @@
 
 ## Interface: 120107, 16001
 ## Title: Pherkad
-## Notes: Astrolabe 插件組的執行期庫
+## Notes: Runtime library for the Astrolabe addon suite
+## Notes-zhTW: Astrolabe 插件組的執行期庫
 ## Version: 0.0.1
 ## IconTexture: Interface\AddOns\Pherkad\Media\Icon
 ## X-License: Apache-2.0

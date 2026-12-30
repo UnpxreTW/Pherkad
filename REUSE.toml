@@ -7,7 +7,9 @@ path = [
 	".github/dependabot.yml",
 	".gitignore",
 	"docs/CODEOWNERS",
+	"docs/README.zh-TW.md",
 	"docs/SECURITY.md",
+	"docs/readme/**",
 	"NOTICE",
 	"README.md",
 ]
