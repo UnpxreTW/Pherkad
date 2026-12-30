@@ -1,9 +1,13 @@
-# Pherkad
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/intro-dark.svg"><img alt="Pherkad. Runtime library for the Astrolabe World of Warcraft addon suite. Astrolabe 魔獸世界插件組的執行期庫。" src="docs/readme/intro-light.svg" width="100%" height="330"></picture>
 
-Astrolabe 魔獸世界插件組的執行期庫：提供事件分派、延後排程（含節流與合併）、callback 登記與版本相容層，給同組的其他插件以 toc 宣告依賴後使用。支援正式版與永恆版，不使用任何第三方程式庫。
+## Status
 
-> 實驗性，尚未發佈，也還沒有在遊戲裡載入試過。目前只有插件的骨架，上面列的功能都還沒有加入，現在安裝沒有作用。
+Experimental and not released. Only the addon skeleton is in place: it has not been loaded in the game yet, and installing it does nothing.
+
+Event dispatch, deferred scheduling, callback registries and a version-compat layer are planned, but none of them have been added.
+
+[README in Traditional Chinese](docs/README.zh-TW.md)
 
 ## License
 
-Apache-2.0，見 `LICENSE` 與 `LICENSES/`（REUSE 佈局）。
+[Apache-2.0](LICENSE)
