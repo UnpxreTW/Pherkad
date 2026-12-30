@@ -5,6 +5,7 @@
 ## Title: Pherkad
 ## Notes: Armillary 插件組的執行期庫
 ## Version: 0.0.1
+## IconTexture: Interface\AddOns\Pherkad\Media\Icon
 ## X-License: Apache-2.0
 
 Core/Namespace.lua
