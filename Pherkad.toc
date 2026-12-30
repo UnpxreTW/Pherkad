@@ -3,7 +3,7 @@
 
 ## Interface: 120107, 16001
 ## Title: Pherkad
-## Notes: Armillary 插件組的執行期庫
+## Notes: Astrolabe 插件組的執行期庫
 ## Version: 0.0.1
 ## X-License: Apache-2.0
 
