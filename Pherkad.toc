@@ -11,4 +11,5 @@
 
 Core/Namespace.lua
 Core/Version.lua
+Core/Compat.lua
 API.lua
