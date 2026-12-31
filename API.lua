@@ -39,3 +39,13 @@ function Pherkad.API.IsCompatible(builtAgainstVersion)
 	requireArgument(isInteger(builtAgainstVersion), "IsCompatible", "builtAgainstVersion 必須是整數")
 	return private.Version.isCompatible(builtAgainstVersion)
 end
+
+---以點分路徑查全域，例 `C_Bank.FetchPurchasedBankTabIDs`、`Enum.BagIndex.ReagentBag`。
+---
+---Important: 可能只有其中一個客戶端才有的全域，一律經這裡取得；拿到 nil 就改走沒有這項功能的做法。
+---@param path string
+---@return any value 任一段不存在、中間的段不是表，或讀取時拋錯，都為 nil
+function Pherkad.API.ResolveGlobal(path)
+	requireArgument(type(path) == "string" and path ~= "", "ResolveGlobal", "path 必須是非空字串")
+	return private.Compat.resolveGlobal(path)
+end
