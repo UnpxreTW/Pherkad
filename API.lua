@@ -49,3 +49,17 @@ function Pherkad.API.ResolveGlobal(path)
 	requireArgument(type(path) == "string" and path ~= "", "ResolveGlobal", "path 必須是非空字串")
 	return private.Compat.resolveGlobal(path)
 end
+
+---目前是哪一版客戶端。
+---
+---Important: 只用來標示資料與除錯，不要用來決定做法；要不要用某個功能，以 `ResolveGlobal` 查它在不在。
+---@return "retail"|"forever"|"unknown" flavor 正式版／永恆版／判不出來
+function Pherkad.API.GetFlavor()
+	return private.Compat.flavor
+end
+
+---客戶端的 Interface 號。
+---@return integer|nil interfaceVersion 讀不到時為 nil
+function Pherkad.API.GetInterfaceVersion()
+	return private.Compat.interfaceVersion
+end
