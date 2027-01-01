@@ -8,6 +8,7 @@
 ---@class PherkadTestEnvironment
 ---@field globals table 插件看到的 _G；載入前可改寫，用來模擬不同的客戶端
 ---@field buildInformation any[] 假 GetBuildInfo 的回傳
+---@field printed string[] print 的輸出，一次一筆
 local Environment = {}
 Environment.__index = Environment
 
@@ -67,6 +68,10 @@ function Environment.new(clientName)
 	globals._G = globals
 	globals.GetBuildInfo = function()
 		return unpack(environment.buildInformation)
+	end
+	environment.printed = {}
+	globals.print = function(message)
+		environment.printed[#environment.printed + 1] = message
 	end
 	environment.globals = globals
 	return environment
