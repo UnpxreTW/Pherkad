@@ -33,3 +33,35 @@ function Compat.resolveGlobal(path)
 	end
 	return value
 end
+
+-- 各版客戶端的 Interface 號範圍，含兩端；上限為 nil 表示沒有上限。
+local FLAVOR_RANGES = {
+	{ flavor = "retail", minimum = 120000 },
+	{ flavor = "forever", minimum = 16000, maximum = 16999 },
+}
+
+local function flavorOf(interfaceVersion)
+	if not interfaceVersion then
+		return "unknown"
+	end
+	for _, range in ipairs(FLAVOR_RANGES) do
+		if interfaceVersion >= range.minimum and (not range.maximum or interfaceVersion <= range.maximum) then
+			return range.flavor
+		end
+	end
+	return "unknown"
+end
+
+local function readInterfaceVersion()
+	local interfaceVersion = select(4, GetBuildInfo())
+	if type(interfaceVersion) ~= "number" then
+		return nil
+	end
+	return interfaceVersion
+end
+
+---@type integer|nil
+---客戶端的 Interface 號；讀不到時為 nil。載入時讀一次，之後不變。
+Compat.interfaceVersion = readInterfaceVersion()
+---@type "retail"|"forever"|"unknown"
+Compat.flavor = flavorOf(Compat.interfaceVersion)
