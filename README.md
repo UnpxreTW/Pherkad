@@ -2,9 +2,9 @@
 
 ## Status
 
-Experimental and not released. Only the addon skeleton is in place: it has not been loaded in the game yet, and installing it does nothing.
+Experimental and not released. It has not been loaded in the game yet, and installing it does nothing.
 
-Event dispatch, deferred scheduling, callback registries and a version-compat layer are planned, but none of them have been added.
+Only part of the version-compat layer is in place. Event dispatch, deferred scheduling and callback registries are planned, but have not been added.
 
 [README in Traditional Chinese](docs/README.zh-TW.md)
 
