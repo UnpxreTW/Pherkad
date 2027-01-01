@@ -63,3 +63,19 @@ end
 function Pherkad.API.GetInterfaceVersion()
 	return private.Compat.interfaceVersion
 end
+
+---遊戲回傳的值能不能拿來比較、運算或當 table key。
+---
+---Note: 只判斷目前能不能存取，不檢查型別與範圍；nil 也算可用。可存取的 secret value 回傳 true；
+---客戶端只能判斷是不是 secret value 時，secret value 一律回傳 false；沒有提供判斷函式時一律回傳 true。
+---@param value any
+---@return boolean isUsable
+function Pherkad.API.IsUsableValue(value)
+	return private.Compat.isUsableValue(value)
+end
+
+---客戶端有沒有提供 secret value 的判斷函式；除錯輸出用。
+---@return boolean hasSupport
+function Pherkad.API.HasSecretValueSupport()
+	return private.Compat.hasSecretValueSupport
+end

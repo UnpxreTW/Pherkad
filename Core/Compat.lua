@@ -65,3 +65,33 @@ end
 Compat.interfaceVersion = readInterfaceVersion()
 ---@type "retail"|"forever"|"unknown"
 Compat.flavor = flavorOf(Compat.interfaceVersion)
+
+local function resolveFunction(path)
+	local value = Compat.resolveGlobal(path)
+	if type(value) == "function" then
+		return value
+	end
+	return nil
+end
+
+-- 遊戲在戰鬥等情境會回傳 secret value：不允許存取時，插件拿來比較、運算或當 table key 都會拋錯。
+-- 這兩個是客戶端提供的判斷函式，不保證每一版都有。
+local canAccessValue = resolveFunction("canaccessvalue")
+local isSecretValue = resolveFunction("issecretvalue")
+
+---@type boolean
+---客戶端有沒有提供判斷函式。
+Compat.hasSecretValueSupport = canAccessValue ~= nil or isSecretValue ~= nil
+
+---@param value any
+---@return boolean isUsable
+function Compat.isUsableValue(value)
+	-- 先問能不能存取：secret value 在允許存取的情境仍可使用。
+	if canAccessValue then
+		return canAccessValue(value) == true
+	end
+	if isSecretValue then
+		return isSecretValue(value) ~= true
+	end
+	return true
+end
